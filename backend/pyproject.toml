@@ -1,0 +1,28 @@
+[project]
+name = "sales-research-copilot-backend"
+version = "1.0.0"
+description = "AI Sales Research Copilot - FastAPI backend with LangGraph"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.32.1",
+    "python-dotenv==1.0.1",
+    "httpx==0.28.1",
+    "crawl4ai==0.4.24",
+    "duckduckgo-search>=6.0.0",
+    "langgraph==0.2.76",
+    "langchain==0.3.27",
+    "langchain-openai==0.3.29",
+    "langchain-core==0.3.74",
+    "pydantic==2.11.7",
+    "reportlab==4.2.5",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
