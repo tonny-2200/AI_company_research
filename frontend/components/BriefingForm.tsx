@@ -29,7 +29,7 @@ export default function BriefingForm({ onSubmit, isLoading }: BriefingFormProps)
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label htmlFor="company_name" className="block text-sm font-medium text-slate-700 mb-1.5">
+        <label htmlFor="company_name" className="block text-sm font-label font-medium text-on-surface mb-1.5">
           Company Name *
         </label>
         <input
@@ -40,12 +40,12 @@ export default function BriefingForm({ onSubmit, isLoading }: BriefingFormProps)
           placeholder="Acme Corporation"
           value={form.company_name}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="w-full rounded-lg border border-outline-variant/30 bg-surface-container px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all hover:bg-surface-container-high"
         />
       </div>
 
       <div>
-        <label htmlFor="company_url" className="block text-sm font-medium text-slate-700 mb-1.5">
+        <label htmlFor="company_url" className="block text-sm font-label font-medium text-on-surface mb-1.5">
           Company Website URL *
         </label>
         <input
@@ -56,15 +56,15 @@ export default function BriefingForm({ onSubmit, isLoading }: BriefingFormProps)
           placeholder="https://example.com"
           value={form.company_url}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="w-full rounded-lg border border-outline-variant/30 bg-surface-container px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all hover:bg-surface-container-high"
         />
-        <p className="mt-1.5 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-on-surface-variant">
           The agent will search the web and crawl this site plus related articles.
         </p>
       </div>
 
       <div>
-        <label htmlFor="meeting_objective" className="block text-sm font-medium text-slate-700 mb-1.5">
+        <label htmlFor="meeting_objective" className="block text-sm font-label font-medium text-on-surface mb-1.5">
           Meeting Objective *
         </label>
         <textarea
@@ -75,14 +75,14 @@ export default function BriefingForm({ onSubmit, isLoading }: BriefingFormProps)
           placeholder="Introductory discovery call to explore automation opportunities..."
           value={form.meeting_objective}
           onChange={handleChange}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 resize-none"
+          className="w-full rounded-lg border border-outline-variant/30 bg-surface-container px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all hover:bg-surface-container-high resize-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-headline font-semibold text-on-primary shadow-sm transition glow-btn disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isLoading ? "Researching & Generating..." : "Generate Sales Briefing"}
       </button>

@@ -81,34 +81,36 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white text-sm font-bold">
-              SR
-            </div>
-            <div>
-              <h1 className="text-lg font-semibold text-slate-900">
-                AI Sales Research Copilot
-              </h1>
-              <p className="text-sm text-slate-500">
-                Prepare for sales meetings in minutes
-              </p>
-            </div>
+    <div className="min-h-screen bg-background text-on-background font-body relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+      {/* Ambient Background Glow */}
+      <div className="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary-container/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+      <div className="fixed bottom-[-20%] right-[-10%] w-[40%] h-[40%] bg-secondary-container/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+      <header className="fixed top-0 w-full z-50 flex items-center px-6 h-16 bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-md">
+        <div className="mx-auto max-w-7xl w-full flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary text-sm font-bold shadow-lg shadow-primary/20">
+            SR
+          </div>
+          <div>
+            <h1 className="text-lg font-headline font-semibold text-on-surface">
+              AI Sales Research Copilot
+            </h1>
+            <p className="text-xs text-on-surface-variant">
+              Prepare for sales meetings in minutes
+            </p>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 py-8">
+      <main className="mx-auto max-w-7xl px-6 pt-24 pb-8 relative z-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
           {/* Left panel — inputs */}
           <div className="lg:col-span-2">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900 mb-1">
+            <div className="glass-panel rounded-xl p-6 shadow-xl relative overflow-hidden">
+              <h2 className="text-lg font-headline font-semibold text-on-surface mb-1">
                 Meeting Details
               </h2>
-              <p className="text-sm text-slate-500 mb-6">
+              <p className="text-sm text-on-surface-variant mb-6">
                 Enter company name and URL — the agent will search the web and crawl sources
               </p>
               <BriefingForm onSubmit={handleSubmit} isLoading={isLoading} />
@@ -117,16 +119,16 @@ export default function Dashboard() {
 
           {/* Right panel — briefing output */}
           <div className="lg:col-span-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm min-h-[600px]">
-              <h2 className="text-base font-semibold text-slate-900 mb-1">
+            <div className="glass-panel rounded-xl p-6 shadow-xl min-h-[600px] relative overflow-hidden">
+              <h2 className="text-lg font-headline font-semibold text-on-surface mb-1">
                 Generated Briefing
               </h2>
-              <p className="text-sm text-slate-500 mb-6">
+              <p className="text-sm text-on-surface-variant mb-6 border-b border-outline-variant/20 pb-4">
                 Your AI-generated sales research report
               </p>
 
               {error && (
-                <div className="rounded-lg bg-red-50 border border-red-100 p-4 text-sm text-red-700">
+                <div className="rounded-lg bg-error-container/20 border border-error/50 p-4 text-sm text-error mb-4">
                   {error}
                 </div>
               )}
@@ -140,17 +142,17 @@ export default function Dashboard() {
               )}
 
               {!isLoading && !briefing && !error && (
-                <div className="flex flex-col items-center justify-center py-24 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 mb-4">
-                    <svg className="h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
+                <div className="flex flex-col items-center justify-center py-24 text-center mt-12">
+                  <div className="w-20 h-20 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center mb-6 shadow-lg relative">
+                    <span className="material-symbols-outlined text-4xl text-primary opacity-80">
+                      analytics
+                    </span>
                   </div>
-                  <p className="text-sm font-medium text-slate-600">
-                    No briefing generated yet
+                  <p className="text-base font-headline font-medium text-on-surface">
+                    Awaiting Configuration
                   </p>
-                  <p className="text-sm text-slate-400 mt-1 max-w-xs">
-                    Fill in the form and click Generate to create your sales briefing
+                  <p className="text-sm text-on-surface-variant mt-2 max-w-xs">
+                    Fill in the form and click <strong className="text-primary">Generate</strong> to create your sales briefing.
                   </p>
                 </div>
               )}

@@ -4,7 +4,7 @@ Generate professional sales briefings from a company website URL in minutes. Bui
 
 ## Features
 
-- **Multi-agent LangGraph workflow**: Research → Analysis → Prospect → Briefing
+- **Multi-agent LangGraph workflow**: Research → Analysis → Briefing
 - **Structured Pydantic outputs** for every agent step
 - **Async job processing** with live progress tracking
 - **PDF export** of the final briefing
@@ -73,7 +73,7 @@ Visited sources are shown live during generation and included in the final brief
 
 ## Tech Stack
 
-- **Backend**: Python, FastAPI, LangGraph, LangChain, Pydantic, ReportLab
+- **Backend**: Python, FastAPI, LangGraph, LangChain, Pydantic, ReportLab, Crawl4AI, DuckDuckGo Search
 - **Frontend**: Next.js 16, React 19, Tailwind CSS 4
 - **LLM**: Cerebras (OpenAI-compatible API)
-- **Storage**: In-memory job store (no database required for MVP)
+- **Storage**: In-memory job store (no database required you could use SQlite)

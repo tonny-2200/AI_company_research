@@ -55,17 +55,17 @@ export default function ProgressIndicator({
                 <div
                   className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
                     done
-                      ? "bg-blue-600 text-white"
+                      ? "bg-primary text-on-primary shadow-[0_0_10px_rgba(77,142,255,0.4)]"
                       : current
-                        ? "bg-blue-100 text-blue-700 ring-2 ring-blue-600"
-                        : "bg-slate-100 text-slate-400"
+                        ? "bg-primary-container text-on-primary-container ring-2 ring-primary shadow-[0_0_15px_rgba(77,142,255,0.6)]"
+                        : "bg-surface-container-high text-on-surface-variant"
                   }`}
                 >
                   {done ? "✓" : i + 1}
                 </div>
                 <span
-                  className={`mt-1.5 text-xs font-medium ${
-                    current ? "text-blue-700" : done ? "text-slate-600" : "text-slate-400"
+                  className={`mt-1.5 text-xs font-medium font-headline ${
+                    current ? "text-primary" : done ? "text-on-surface" : "text-on-surface-variant"
                   }`}
                 >
                   {step.label}
@@ -74,7 +74,7 @@ export default function ProgressIndicator({
               {i < STEPS.length - 1 && (
                 <div
                   className={`h-0.5 flex-1 mx-1 mb-5 ${
-                    active > i ? "bg-blue-600" : "bg-slate-200"
+                    active > i ? "bg-primary" : "bg-surface-container-high"
                   }`}
                 />
               )}
@@ -84,34 +84,34 @@ export default function ProgressIndicator({
       </div>
 
       {currentStep && status !== "completed" && status !== "failed" && (
-        <p className="mt-3 text-center text-sm text-slate-500">
+        <p className="mt-4 text-center text-sm font-body text-on-surface-variant animate-pulse">
           {STEP_LABELS[currentStep] ?? `Running ${currentStep}...`}
         </p>
       )}
 
       {sourcesVisited.length > 0 && (
-        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">
-            Sites visited ({sourcesVisited.length})
+        <div className="mt-5 rounded-lg border border-outline-variant/30 bg-surface-container p-4">
+          <p className="text-xs font-headline font-semibold text-on-surface uppercase tracking-wide mb-3">
+            Sources Analyzed ({sourcesVisited.length})
           </p>
-          <ul className="space-y-1.5 max-h-40 overflow-y-auto">
+          <ul className="space-y-2 max-h-40 overflow-y-auto pr-2 custom-scrollbar">
             {sourcesVisited.map((src, i) => (
               <li key={i} className="flex items-start gap-2 text-xs">
                 <span
-                  className={`mt-0.5 shrink-0 h-1.5 w-1.5 rounded-full ${
-                    src.status === "success" ? "bg-green-500" : "bg-red-400"
+                  className={`mt-1 shrink-0 h-1.5 w-1.5 rounded-full ${
+                    src.status === "success" ? "bg-tertiary-container shadow-[0_0_5px_rgba(223,116,18,0.5)]" : "bg-error"
                   }`}
                 />
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <a
                     href={src.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-blue-600 hover:underline truncate block"
+                    className="font-medium text-primary hover:text-primary-fixed transition-colors truncate block"
                   >
                     {src.title}
                   </a>
-                  <span className="text-slate-400 truncate block">{src.url}</span>
+                  <span className="text-on-surface-variant opacity-70 truncate block text-[10px] mt-0.5">{src.url}</span>
                 </div>
               </li>
             ))}
